@@ -2,8 +2,10 @@ package es.daw.ligapokemonapi.service;
 
 import es.daw.ligapokemonapi.entity.Pokemon;
 import es.daw.ligapokemonapi.exception.RecursoNoEncontradoException;
+import es.daw.ligapokemonapi.repository.EntrenadorRepository;
 import es.daw.ligapokemonapi.repository.PokemonRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -11,8 +13,19 @@ import java.util.List;
 @Service
 @RequiredArgsConstructor
 public class PokemonService {
+    // -------------- INYECCIÓN POR PROPIEDADES ----------
+//    @Autowired
+//    private PokemonRepository pokemonRepository;
 
+    // -------------------- INYECCIÓN POR CONSTRUCTOR -----------------------
     private final PokemonRepository pokemonRepository;
+    private final EntrenadorRepository entrenadorRepository;
+
+//    public PokemonService(PokemonRepository pokemonRepository, EntrenadorRepository entrenadorRepository) {
+//        this.pokemonRepository = pokemonRepository;
+//        this.entrenadorRepository = entrenadorRepository;
+//    }
+    // ---------------------------------------
 
     public List<Pokemon> listar() {
         return pokemonRepository.findAll();
@@ -21,5 +34,19 @@ public class PokemonService {
     public Pokemon buscarPorId(Long id) {
         return pokemonRepository.findById(id)
                 .orElseThrow(() -> new RecursoNoEncontradoException("No existe el Pokémon con id " + id));
+    }
+
+    public List<Pokemon> buscarPorEntrenadorId(Long entrenadorId) {
+        // REGLAS DE NEGOCIO Y VALIDACIONES
+        // 1. Comprobar que el id el entrenador existe
+        if (!entrenadorRepository.existsById(entrenadorId)) {
+            throw new RecursoNoEncontradoException("No existe el Entrenador con id " + entrenadorId);
+        }
+
+        // 2. Obtener del repositorio los datos (lista de pokemon por id de entrenador)
+        return pokemonRepository.findByEntrenadorId(entrenadorId);
+
+
+
     }
 }

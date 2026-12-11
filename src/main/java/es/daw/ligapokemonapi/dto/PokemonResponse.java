@@ -9,7 +9,4 @@ public record PokemonResponse(
         Integer nivel,
         LocalDate fechaCaptura,
         String entrenador) {
-
-
-
 }
