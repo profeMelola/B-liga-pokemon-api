@@ -52,21 +52,28 @@ public class PokemonRestController {
 
         // http status 201
         // cabecera location con uri ejecutada (endpoint)
-        return ResponseEntity.created(uri).body(pokemonMapper.toDto(capturado));
+        //return ResponseEntity.created(uri).body(pokemonMapper.toDto(capturado));
+
+        // Sin Location
+        return ResponseEntity.status(HttpStatus.CREATED).body(pokemonMapper.toDto(capturado));
 
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<PokemonResponse> entrenar(@PathVariable Long id,
+    public ResponseEntity<PokemonResponse> entrenar(@PathVariable("id") Long id,
                                                     @Valid @RequestBody PokemonUpdateRequest request) {
-        Pokemon entrenado = pokemonService.entrenar(id, request.apodo(), request.nivel());
+        //Pokemon entrenado = pokemonService.entrenar(id, request.apodo(), request.nivel());
+
+        // Mejora
+        Pokemon entrenado = pokemonService.entrenar(id, request);
+
         return ResponseEntity.ok(pokemonMapper.toDto(entrenado));
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> liberar(@PathVariable Long id) {
         pokemonService.liberar(id);
-        return ResponseEntity.noContent().build();
+        return ResponseEntity.noContent().build(); //204
     }
 
 }
