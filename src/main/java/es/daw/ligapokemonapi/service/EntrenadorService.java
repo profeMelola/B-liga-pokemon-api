@@ -1,5 +1,6 @@
 package es.daw.ligapokemonapi.service;
 
+import es.daw.ligapokemonapi.dto.EntrenadorRequest;
 import es.daw.ligapokemonapi.entity.Entrenador;
 import es.daw.ligapokemonapi.exception.RecursoNoEncontradoException;
 import es.daw.ligapokemonapi.repository.EntrenadorRepository;
@@ -38,5 +39,41 @@ public class EntrenadorService {
         return entrenadorRepository.findById(id)
                 .orElseThrow(() -> new RecursoNoEncontradoException("No existe el Entrenador con id " + id));
     }
+
+    // ------------ RETOS
+    // INSERT
+    public Entrenador crear(Entrenador entrenador) {
+        // No tiene campos a calcular
+
+        // PENDIENTE!!!!!
+        // Regla de negocio: verificar que el campo nombre del entrenador no exista en BD. Unique
+        // Si existe devolvemos http status 409 (ConflictoException)
+
+        return entrenadorRepository.save(entrenador);
+
+    }
+    //UPDATE
+    public Entrenador actualizar(Long id, EntrenadorRequest entrenadorRequest) {
+        // Compruebo si existe un entrenador con dicho id.
+        // Si existe me devuelve la entidad del entrenador en cuestión.
+        Entrenador entrenador = findById(id);
+
+        // Actualizar los campos pertienentes con los nuevos datos que vienen en el DTO
+        entrenador.setNombre(entrenadorRequest.nombre().trim());
+        entrenador.setCiudad(entrenadorRequest.ciudad().trim());
+
+        // Salvar en BD
+        return entrenadorRepository.save(entrenador);
+
+
+    }
+
+    public void eliminar(Long id) {
+        Entrenador entrenador = findById(id);
+        entrenadorRepository.delete(entrenador);
+
+        //entrenadorRepository.deleteById(id); // Si borramos directamente por Id sin comprobar si existe...
+    }
+
 
 }
