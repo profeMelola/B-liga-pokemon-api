@@ -59,6 +59,7 @@ public class PokemonRestController {
 
     }
 
+    // UPDATE
     @PutMapping("/{id}")
     public ResponseEntity<PokemonResponse> entrenar(@PathVariable("id") Long id,
                                                     @Valid @RequestBody PokemonUpdateRequest request) {
@@ -70,6 +71,7 @@ public class PokemonRestController {
         return ResponseEntity.ok(pokemonMapper.toDto(entrenado));
     }
 
+    // DELETE
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> liberar(@PathVariable Long id) {
         pokemonService.liberar(id);
