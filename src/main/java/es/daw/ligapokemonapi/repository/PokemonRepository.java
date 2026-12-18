@@ -11,13 +11,19 @@ import java.util.List;
 //@Repository
 public interface PokemonRepository extends JpaRepository<Pokemon, Long> {
 
-    // TRASTEANDO CON MÉTODO POR NOMBRE...
+    // TRASTEANDO CON MÉTODO POR NOMBRE... CONSULTAS DERIVADAS!!!!!
 //    public Pokemon findByApodo(String name);
 //
 //    public Pokemon findByApodoAndEspecie(String apodo, String especie);
 //
 //    public List<Pokemon> findByApodoIn(List<String> apodo);
 
-    public List<Pokemon> findByEntrenadorId(Long entrenadorId);
+    List<Pokemon> findByEntrenadorId(Long entrenadorId);
+
+    //public abstract.... TODOS SON!!!!
+
+    boolean existsByEntrenadorId(Long entrenadorId);
+
+
 
 }

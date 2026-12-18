@@ -55,3 +55,6 @@ DELETE http://localhost:8080/api/v1/pokemon/2
 
 ### Liberar un Pokémon que no existe
 DELETE http://localhost:8080/api/v1/pokemon/999
+
+### 405
+PUT http://localhost:8080/api/v1/entrenadores

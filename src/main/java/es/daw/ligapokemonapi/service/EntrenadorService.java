@@ -2,8 +2,10 @@ package es.daw.ligapokemonapi.service;
 
 import es.daw.ligapokemonapi.dto.EntrenadorRequest;
 import es.daw.ligapokemonapi.entity.Entrenador;
+import es.daw.ligapokemonapi.exception.ConflictoException;
 import es.daw.ligapokemonapi.exception.RecursoNoEncontradoException;
 import es.daw.ligapokemonapi.repository.EntrenadorRepository;
+import es.daw.ligapokemonapi.repository.PokemonRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -18,6 +20,7 @@ public class EntrenadorService {
 //    private EntrenadorRepository entrenadorRepository;
 
     private final EntrenadorRepository entrenadorRepository;
+    private final PokemonRepository pokemonRepository;
 
     public List<Entrenador> listAll() {
         return entrenadorRepository.findAll();
@@ -69,7 +72,14 @@ public class EntrenadorService {
     }
 
     public void eliminar(Long id) {
+        // Regla de negocio: comprobar que el id del entrenador existe en la BD
         Entrenador entrenador = findById(id);
+
+        // Regla de negocio: si el entrenador tiene pokemon capturados, devolver error
+        if (pokemonRepository.existsByEntrenadorId(id)) {
+            throw new ConflictoException("No se puede eliminar el Entrenador " + entrenador.getNombre()+": todavía tiene Pokemon. Libéralos o intercámbialos/ceder antes");
+        }
+
         entrenadorRepository.delete(entrenador);
 
         //entrenadorRepository.deleteById(id); // Si borramos directamente por Id sin comprobar si existe...
